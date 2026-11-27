@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>For Jigglypuff 🎀</title>
+<title>For 🎀</title>
 <style>
 :root{--pink:#ff4f91;--rose:#ffb5d0;--cream:#fff8fb;--wine:#7b183f;--ink:#632542}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
@@ -32,6 +32,33 @@ section{padding:80px 18px;max-width:1050px;margin:auto}.section-label{text-align
 #birthdayContent.locked{display:none}
 @media(max-width:420px){.countdown{gap:6px}.time-unit{padding:12px 2px}.time-label{font-size:9px}}
 
+
+/* Secret PIN screen — styled to match the original pink scrapbook */
+#pinGate{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;text-align:center;padding:22px;background:radial-gradient(ellipse at 50% 15%,#ffe0ec 0,transparent 52%),linear-gradient(145deg,#fff7fb,#ffe8f1);overflow:auto}
+#pinGate:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(#ff8fba 1px,transparent 1px);background-size:23px 23px}
+.pin-card{position:relative;width:100%;max-width:500px;padding:clamp(25px,6vw,48px) clamp(18px,5vw,38px);border:1px solid #ffd0e2;border-radius:28px;background:#ffffffdf;box-shadow:0 20px 70px #a83b681c}
+.pin-bow{font-size:48px;display:block;animation:bob 2.5s ease-in-out infinite}
+.pin-title{font-size:clamp(34px,8vw,54px);font-weight:500;line-height:1.05;margin:12px 0;color:#7b183f}
+.pin-title em{font-weight:400;color:#ff4f91}
+.pin-copy{font:14px/1.8 Arial,sans-serif;color:#89516b;margin:12px auto 22px}
+.pin-dots{display:flex;justify-content:center;gap:13px;margin:0 auto 20px}
+.pin-dot{width:13px;height:13px;border:1.5px solid #e69ab8;border-radius:50%;background:#fff5f9}
+.pin-dot.filled{background:#ff4f91;border-color:#ff4f91;box-shadow:0 0 0 4px #ff4f911c}
+.pin-pad{display:grid;grid-template-columns:repeat(3,68px);justify-content:center;gap:10px;margin:0 auto 14px}
+.pin-key{height:54px;border-radius:16px;background:#fff0f6;border:1px solid #ffd5e5;color:#9d2459;font:600 20px Arial,sans-serif;box-shadow:0 4px 12px #a83b6810;transition:.15s}
+.pin-key:active{transform:scale(.95);background:#ffdeeb}
+.pin-key.action{font-size:13px;background:#fff;color:#b34a75}
+.pin-feedback{min-height:22px;font:12px Arial,sans-serif;color:#bd3d76;margin:8px 0 15px}
+.teddy-wrap{display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:12px}
+.teddy-btn{background:transparent;color:#a52c62;font:13px Arial,sans-serif;padding:4px 12px;border-radius:18px}
+.teddy-emoji{display:block;font-size:48px;line-height:1;filter:drop-shadow(0 5px 5px #a83b6820);transition:transform .2s}
+.teddy-btn:hover .teddy-emoji{transform:translateY(-4px) rotate(-5deg)}
+.hint-cloud{display:none;position:relative;max-width:300px;margin-top:8px;padding:13px 19px;border:1px solid #ffd0e2;border-radius:22px;background:#fff;color:#9d2459;font:13px/1.6 Arial,sans-serif;box-shadow:0 8px 22px #a83b6814}
+.hint-cloud.show{display:block;animation:hintPop .25s ease-out}
+.hint-cloud:before{content:"";position:absolute;top:-7px;left:calc(50% - 7px);width:13px;height:13px;background:#fff;border-left:1px solid #ffd0e2;border-top:1px solid #ffd0e2;transform:rotate(45deg)}
+@keyframes hintPop{from{opacity:0;transform:translateY(7px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:390px){.pin-pad{grid-template-columns:repeat(3,62px);gap:8px}.pin-key{height:50px}}
+
 </style>
 </head>
 <body>
@@ -39,8 +66,8 @@ section{padding:80px 18px;max-width:1050px;margin:auto}.section-label{text-align
 <div id="countdownGate" role="status" aria-live="polite">
   <div class="gate-card">
     <span class="gate-bow">🎀</span>
-    <div class="gate-kicker">a birthday surprise is waiting</div>
-    <h1 class="gate-title">For <em>Jigglypuff</em> ♡</h1>
+    <div class="gate-kicker">a birthday surprise is waiting for my World💗</div>
+    <h1 class="gate-title">For <em>Maituuu</em> ♡</h1>
     <p class="gate-copy">Your little birthday world is still wrapped up! Come back on <strong>29 November 2026</strong> to open your surprise. Until then, the magic stays a secret. 💌</p>
     <div class="countdown" aria-label="Time until the birthday surprise opens">
       <div class="time-unit"><span class="time-number" id="days">--</span><span class="time-label">Days</span></div>
@@ -51,22 +78,47 @@ section{padding:80px 18px;max-width:1050px;margin:auto}.section-label{text-align
     <div class="gate-note">Unlocks at 12:00 AM IST · 29.11.2026<br>Made with ♡, especially for my cutie </div>
   </div>
 </div>
+<div id="pinGate" aria-label="Secret birthday PIN unlock">
+ <div class="pin-card">
+  <span class="pin-bow">🎀</span>
+  <div class="gate-kicker">one little secret before you enter</div>
+  <h1 class="pin-title">A tiny <em>secret</em> ♡</h1>
+  <p class="pin-copy">Your birthday world is ready! Enter the secret PIN to open the rest of your surprise. 💌</p>
+  <div class="pin-dots" aria-label="PIN digits"><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span></div>
+  <div class="pin-pad" aria-label="PIN keypad">
+   <button class="pin-key" onclick="pinDigit('1')">1</button><button class="pin-key" onclick="pinDigit('2')">2</button><button class="pin-key" onclick="pinDigit('3')">3</button>
+   <button class="pin-key" onclick="pinDigit('4')">4</button><button class="pin-key" onclick="pinDigit('5')">5</button><button class="pin-key" onclick="pinDigit('6')">6</button>
+   <button class="pin-key" onclick="pinDigit('7')">7</button><button class="pin-key" onclick="pinDigit('8')">8</button><button class="pin-key" onclick="pinDigit('9')">9</button>
+   <button class="pin-key action" onclick="clearPin()">CLEAR</button><button class="pin-key" onclick="pinDigit('0')">0</button><button class="pin-key action" onclick="backspacePin()">⌫</button>
+  </div>
+  <div class="pin-feedback" id="pinFeedback" aria-live="polite"> </div>
+  <div class="teddy-wrap">
+   <button class="teddy-btn" onclick="toggleHint()" aria-expanded="false" id="teddyHintBtn"><span class="teddy-emoji">🧸</span>Click me for a hint!</button>
+   <div class="hint-cloud" id="hintCloud" role="status">☁️ In cloud: Gauru's lucky number ☁️</div>
+  </div>
+ </div>
+</div>
 <div id="birthdayContent" class="locked">
 
 <header class="hero" id="top">
  <span class="float f1">♡</span><span class="float f2">🎀</span><span class="float f3">✧</span><span class="float f4">♡</span>
  <div class="hero-inner"><span class="bow">🎀</span><div class="eyebrow">a tiny little website made just for you</div>
- <h1>Happy Birthday,<br><em>Jigglypuff</em>!</h1>
+ <h1>Happy Birthday,<br><em>Maituu 😘</em>!</h1>
  <p class="sub">A little corner of the internet filled with photos, pink things, and a whole lot of birthday love. Ready for your surprise?</p>
  <button class="pill" onclick="document.querySelector('#memories').scrollIntoView({behavior:'smooth'})">OPEN YOUR SURPRISE ↓</button>
  <div class="tiny">made with ♡, especially for you</div></div>
 </header>
-<section id="memories"><div class="section-label">little moments, big memories</div><h2 class="section-title">The Jigglypuff scrapbook ♡</h2><p class="intro">A few snapshots of you being wonderfully, unmistakably you. Every photo deserves its own little frame.</p>
+<section id="memories"><div class="section-label">little moments, big memories</div><h2 class="section-title">The Maituu 😘 scrapbook ♡</h2><p class="intro">A few snapshots of you being wonderfully, unmistakably you. Every photo deserves its own little frame.</p>
  <div class="gallery" id="gallery"></div>
 </section>
-<section><div class="section-label">a note for you</div><h2 class="section-title">A little birthday letter 💌</h2><div class="letter-wrap"><div class="letter">Dear <strong>Jigglypuff 🎀</strong>,
+<section><div class="section-label">a note for you</div><h2 class="section-title">A little birthday letter 💌</h2><div class="letter-wrap"><div class="letter">Dear <strong>Maituu 😘 🎀</strong>,
 
-Happy Birthdayyy! 💗
+Happy Birthdayyy Maitu! 💗
+
+I was so excited for your birthday it is so special to me cuz why not its my prettiest woman's birthday and i love you so so so much💗💗💗
+
+ik im blessed and all this things are nothing for you as a long distant boyfriend i can only give you this as a gift😭
+but like have a amazing birthday maituu my love. my wiffeyyyy, my everything  ummahhhhh
 
 I hope this new chapter brings you a million reasons to smile, people who make you feel appreciated, and memories that you’ll want to keep forever.
 
@@ -80,17 +132,25 @@ With lots of love,
 Your Cool Boyfriend  ♡</div></div></section>
 <section class="cake-area"><div class="section-label">make a birthday wish</div><h2 class="section-title">One wish, just for you ✨</h2><p class="intro">Take a deep breath, make a wish, and tap the cake.</p><span class="cake" id="cake">🎂</span><button class="pill" id="wishBtn" onclick="makeWish()">I MADE A WISH ✨</button><div class="wish" id="wishText" aria-live="polite"></div></section>
 <section class="final"><div class="section-label">one last thing...</div><h2 class="section-title">You make life a little brighter. ♡</h2><p>May your day be full of your favourite people, your favourite snacks, uncontrollable laughter, and all the love you can hold. This little website is a reminder that someone is cheering for you.</p><button class="pill" onclick="celebrate()">TAP FOR EXTRA BIRTHDAY MAGIC ✨</button><p id="magicText" style="margin-top:18px"></p></section>
-<div class="footer">crafted with love for Jigglypuff 🎀 · happy birthday ♡</div>
+<div class="footer">crafted with love for Maituu 😘 🎀 · happy birthday ♡</div>
 <script>
 
 const unlockAt = new Date('2026-11-29T00:00:00+05:30').getTime();
 const gate = document.getElementById('countdownGate');
 const birthdayContent = document.getElementById('birthdayContent');
+const pinGate = document.getElementById('pinGate');
+let enteredPin = '';
+function showPinDots(){document.querySelectorAll('.pin-dot').forEach((dot,i)=>dot.classList.toggle('filled',i<enteredPin.length));}
+function pinDigit(d){if(enteredPin.length>=4)return;enteredPin+=d;showPinDots();if(enteredPin.length===4){if(enteredPin==='2911'){document.getElementById('pinFeedback').textContent='Unlocked! Your little world is opening… 💗';setTimeout(()=>{pinGate.style.display='none';birthdayContent.classList.remove('locked');window.scrollTo(0,0);burst(35)},450)}else{document.getElementById('pinFeedback').textContent='Not quite, try again cutie! ♡';setTimeout(()=>{enteredPin='';showPinDots()},700)}}}
+function clearPin(){enteredPin='';showPinDots();document.getElementById('pinFeedback').textContent='';}
+function backspacePin(){enteredPin=enteredPin.slice(0,-1);showPinDots();document.getElementById('pinFeedback').textContent='';}
+function toggleHint(){const cloud=document.getElementById('hintCloud');const open=cloud.classList.toggle('show');document.getElementById('teddyHintBtn').setAttribute('aria-expanded',String(open));}
 function updateCountdown(){
   const remaining = unlockAt - Date.now();
   if(remaining <= 0){
     gate.classList.add('hidden');
-    birthdayContent.classList.remove('locked');
+    pinGate.style.display='flex';
+    birthdayContent.classList.add('locked');
     return;
   }
   document.getElementById('days').textContent = Math.floor(remaining / 86400000);
@@ -107,7 +167,7 @@ const gallery=document.getElementById('gallery');
 photos.forEach((src,i)=>{const card=document.createElement('figure');card.className='polaroid';card.style.setProperty('--rot',[-2,2,-1,2.5,-2.5][i]+'deg');const img=document.createElement('img');img.src=src;img.alt='Birthday scrapbook photo '+(i+1);img.loading='lazy';const cap=document.createElement('figcaption');cap.className='caption';cap.textContent=captions[i];card.append(img,cap);gallery.append(card)});
 let wished=false;
 function makeWish(){if(wished)return;wished=true;document.getElementById('cake').textContent='🕯️🎂💫';document.getElementById('wishText').textContent='Wish sent to the universe! May something beautiful find you. 💗';document.getElementById('wishBtn').textContent='WISH SENT ♡';burst(45)}
-function celebrate(){burst(100);document.getElementById('magicText').textContent='Jigglypuff, today is YOUR day! Keep sparkling. 🎀💖✨'}
+function celebrate(){burst(100);document.getElementById('magicText').textContent='Maituu 😘, today is YOUR day! Keep sparkling. 🎀💖✨'}
 function burst(n){const bits=['💗','🎀','✨','♡','🌸','💕'];for(let i=0;i<n;i++){const e=document.createElement('span');e.className='confetti';e.textContent=bits[Math.floor(Math.random()*bits.length)];e.style.left=Math.random()*100+'vw';e.style.animationDuration=(2+Math.random()*3)+'s';e.style.fontSize=(12+Math.random()*18)+'px';document.body.append(e);setTimeout(()=>e.remove(),5200)}}
 </script></div>
 </body></html>
